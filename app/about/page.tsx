@@ -72,8 +72,8 @@ const useScrollAnimation = () => {
   return { ref, controls, isInView };
 };
 
-// Team Member Component
-const TeamMember = ({ name, role, description, delay }: { name: string; role: string; description: string; image: string; delay: number }) => {
+// Team Member Component - Updated to handle Image prop correctly
+const TeamMember = ({ name, role, description, image, delay }: { name: string; role: string; description: string; image: string; delay: number }) => {
   return (
     <motion.div
       variants={scaleUp}
@@ -85,11 +85,13 @@ const TeamMember = ({ name, role, description, delay }: { name: string; role: st
       className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all"
     >
       <div className="relative h-64 w-full overflow-hidden bg-linear-to-br from-[#006b2c] to-[#00873a]">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Users size={64} className="text-white/30" />
-        </div>
-        {/* In a real implementation, you would use actual images */}
-        {/* <Image src={image} alt={name} fill className="object-cover" /> */}
+        {/* Using Next.js Image component */}
+        <Image
+          src={image}
+          alt={name}
+          fill
+          className="object-cover object-top"
+        />
       </div>
       <div className="p-5 text-center">
         <h3 className="text-xl font-bold mb-1" style={{ color: '#191c1e' }}>{name}</h3>
@@ -155,7 +157,7 @@ const StatCounter = ({ value, label, icon: Icon, suffix = '' }: { value: number;
       let start = 0;
       const duration = 2000;
       const increment = value / (duration / 16);
-      
+
       const timer = setInterval(() => {
         start += increment;
         if (start >= value) {
@@ -165,7 +167,7 @@ const StatCounter = ({ value, label, icon: Icon, suffix = '' }: { value: number;
           setCount(Math.floor(start));
         }
       }, 16);
-      
+
       return () => clearInterval(timer);
     }
   }, [controls, value]);
@@ -271,19 +273,19 @@ export default function AboutUs() {
               </h2>
               <div className="space-y-4" style={{ color: '#3e4a3d' }}>
                 <p>
-                  Nyumba Connect ilizaliwa mwaka 2024 kutokana na changamoto za wanafunzi wanaotafuta malazi 
-                  nchini Tanzania. Wazo hili lilianza kwenye chuo kikuu cha Dar es Salaam (UDSM), 
-                  ambapo wanafunzi walikuwa wakipoteza muda mwingi kutembea kutoka nyumba moja hadi nyingine 
+                  Nyumba Connect ilizaliwa mwaka 2024 kutokana na changamoto za wanafunzi wanaotafuta malazi
+                  nchini Tanzania. Wazo hili lilianza kwenye chuo kikuu cha Dar es Salaam (UDSM),
+                  ambapo wanafunzi walikuwa wakipoteza muda mwingi kutembea kutoka nyumba moja hadi nyingine
                   kwa siku nzima bila mafanikio.
                 </p>
                 <p>
-                  Mwanzilishi wetu, ambaye mwenyewe alikuwa mwanafunzi, aliona pengo kubwa kwenye soko la malazi ya 
-                  wanafunzi. Madalali na wamiliki wa nyumba walikuwa wakitegemea matangazo ya karatasi au mdomo kwa mdomo, 
+                  Mwanzilishi wetu, ambaye mwenyewe alikuwa mwanafunzi, aliona pengo kubwa kwenye soko la malazi ya
+                  wanafunzi. Madalali na wamiliki wa nyumba walikuwa wakitegemea matangazo ya karatasi au mdomo kwa mdomo,
                   huku wanafunzi wakihangaika kupata taarifa sahihi na za kuaminika.
                 </p>
                 <p>
-                  Leo hii, Nyumba Connect imekuwa jukwaa la kuaminika linalowaunganisha wanafunzi na malazi bora 
-                  kote Tanzania. Tunajivunia kuwa na zaidi ya wanafunzi 10,000 waliosajiliwa na Madalali 500+ 
+                  Leo hii, Nyumba Connect imekuwa jukwaa la kuaminika linalowaunganisha wanafunzi na malazi bora
+                  kote Tanzania. Tunajivunia kuwa na zaidi ya wanafunzi 10,000 waliosajiliwa na Madalali 500+
                   wanaotumia jukwaa letu kukuza biashara zao.
                 </p>
               </div>
@@ -336,7 +338,7 @@ export default function AboutUs() {
               </div>
               <h3 className="text-2xl font-bold mb-3" style={{ color: '#191c1e' }}>Dhamira Yetu</h3>
               <p className="text-base leading-relaxed" style={{ color: '#3e4a3d' }}>
-                Kuwawezesha wanafunzi na Madalali kupata fursa bora za malazi kwa njia rahisi, salama, 
+                Kuwawezesha wanafunzi na Madalali kupata fursa bora za malazi kwa njia rahisi, salama,
                 na ya kisasa kupitia teknolojia inayowaunganisha moja kwa moja.
               </p>
             </motion.div>
@@ -353,7 +355,7 @@ export default function AboutUs() {
               </div>
               <h3 className="text-2xl font-bold mb-3" style={{ color: '#191c1e' }}>Malengo Yetu</h3>
               <p className="text-base leading-relaxed" style={{ color: '#3e4a3d' }}>
-                Kuwa jukwaa la malazi la kuaminika zaidi Afrika Mashariki kwa kuwaunganisha wanafunzi 
+                Kuwa jukwaa la malazi la kuaminika zaidi Afrika Mashariki kwa kuwaunganisha wanafunzi
                 na nyumba bora, huku tukikuza uchumi wa kidijitali kwa Madalali na wamiliki wa nyumba.
               </p>
             </motion.div>
@@ -398,27 +400,27 @@ export default function AboutUs() {
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <ValueCard 
-              icon={Shield} 
-              title="Uaminifu na Usalama" 
+            <ValueCard
+              icon={Shield}
+              title="Uaminifu na Usalama"
               description="Tunahakikisha vyumba na Madalali wote wanapitia mchakato wa uthibitisho kabla ya kuanza kutumia jukwaa."
               delay={0.1}
             />
-            <ValueCard 
-              icon={Zap} 
-              title="Ufanisi na Haraka" 
+            <ValueCard
+              icon={Zap}
+              title="Ufanisi na Haraka"
               description="Tunatumia teknolojia ya kisasa kuhakikisha utafutaji wa chumba unachukua dakika chache tu."
               delay={0.2}
             />
-            <ValueCard 
-              icon={Heart} 
-              title="Huduma kwa Wateja" 
+            <ValueCard
+              icon={Heart}
+              title="Huduma kwa Wateja"
               description="Timu yetu iko tayari 24/7 kukusaidia na maswali yoyote au changamoto unazokutana nayo."
               delay={0.3}
             />
-            <ValueCard 
-              icon={Rocket} 
-              title="Ubunifu na Maendeleo" 
+            <ValueCard
+              icon={Rocket}
+              title="Ubunifu na Maendeleo"
               description="Tunaendelea kuboresha jukwaa letu na kuongeza vipengele vipya kukidhi mahitaji ya wateja wetu."
               delay={0.4}
             />
@@ -445,35 +447,35 @@ export default function AboutUs() {
           </motion.div>
 
           <div className="max-w-2xl mx-auto">
-            <Milestone 
+            <Milestone
               year="2024 - Q1"
               title="Wazo la Kuanzisha"
               description="Mwanzilishi wetu alipata wazo la kuunda jukwaa la kidijitali la malazi baada ya kukutana na changamoto za wanafunzi wenzake wanaotafuta vyumba."
               icon={Coffee}
               delay={0.1}
             />
-            <Milestone 
+            <Milestone
               year="2024 - Q3"
               title="Uzinduzi wa Tovuti"
               description="Nyumba Connect ilizinduliwa rasmi kama tovuti, ikiwa na vyumba 50 vya kwanza kutoka maeneo ya jirani za chuo kikuu."
               icon={Globe}
               delay={0.15}
             />
-            <Milestone 
+            <Milestone
               year="2025 - Q1"
               title="Wafikia Wanafunzi 5,000"
               description="Idadi ya wanafunzi waliosajiliwa ilifikia 5,000 na Madalali 200 waliojiunga na jukwaa letu."
               icon={TrendingUp}
               delay={0.2}
             />
-            <Milestone 
+            <Milestone
               year="2025 - Q3"
               title="Mfumo wa Uthibitisho"
               description="Tukazindua mfumo wa uhakiki na uthibitisho wa vyumba na Madalali ili kuongeza usalama na uaminifu."
               icon={Shield}
               delay={0.25}
             />
-            <Milestone 
+            <Milestone
               year="2026 - Q1"
               title="Kuzinduliwa kwa App ya Android"
               description="Tunatarajia kuzindua programu yetu ya Android, na kuleta urahisi zaidi kwa wanafunzi kutumia Nyumba Connect."
@@ -484,7 +486,7 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* Team Section */}
+      {/* Team Section - UPDATED */}
       <section className="py-16" style={{ backgroundColor: '#f7f9fb' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -502,34 +504,20 @@ export default function AboutUs() {
             </motion.p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <TeamMember 
-              name="John Mwakyembe"
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <TeamMember
+              name="Bakari Matalimo"
               role="Mwanzilishi & CEO"
-              description="Alizaliwa na wazo la Nyumba Connect akiwa mwanafunzi. Ana ndoto ya kubadilisha sekta ya majengo nchini Tanzania."
-              image="/team/john.jpg"
+              description="Alizaliwa na wazo la Nyumba Connect akiwa mwanafunzi. Ana ndoto ya kubadilisha sekta ya majengo nchini Tanzania. Anapatikana kwa simu: 07949445337."
+              image="/user1.jpg"
               delay={0.1}
             />
-            <TeamMember 
-              name="Sarah Mushi"
-              role="Afisa Mkuu wa Teknolojia"
-              description="Mtaalamu wa teknolojia na ujenzi wa programu anayesimamia maendeleo ya jukwaa letu."
-              image="/team/sarah.jpg"
+            <TeamMember
+              name="Magoma Falasila Magoma"
+              role="Co-founder & Financial Partner"
+              description="Anasimamia upande wa kifedha na uwekezaji wa kampuni. Anapatikana kwa simu: 0624205449."
+              image="/user2.jpg"
               delay={0.2}
-            />
-            <TeamMember 
-              name="James Mwita"
-              role="Afisa Mkuu wa Uendeshaji"
-              description="Anasimamia shughuli za kila siki na kuhakikisha wateja wanapata huduma bora."
-              image="/team/james.jpg"
-              delay={0.3}
-            />
-            <TeamMember 
-              name="Grace Mwenda"
-              role="Afisa Mkuu wa Uhusiano"
-              description="Anawajibika kwa uhusiano na Madalali na wamiliki wa nyumba wanaotumia jukwaa letu."
-              image="/team/grace.jpg"
-              delay={0.4}
             />
           </div>
         </div>
@@ -554,21 +542,21 @@ export default function AboutUs() {
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <TestimonialCard 
+            <TestimonialCard
               quote="Nyumba Connect iliniokoa muda mwingi sana. Nilitafuta chumba kwa wiki tatu bila mafanikio, lakini siku moja tu baada ya kutumia jukwaa, nilipata chumba bora karibu na chuo."
               name="Aisha Juma"
               role="Mwanafunzi, UDSM"
               image="/testimonials/aisha.jpg"
               delay={0.1}
             />
-            <TestimonialCard 
+            <TestimonialCard
               quote="Kama Dalali, nimeweza kufikia wanafunzi wengi zaidi kuliko hapo awali. Jukwaa ni rahisi kutumia na nimekamilisha dili nyingi kwa mwezi mmoja tu."
               name="Hamza Hassan"
               role="Dalali wa Majengo"
               image="/testimonials/hamza.jpg"
               delay={0.2}
             />
-            <TestimonialCard 
+            <TestimonialCard
               quote="Nilikuwa na wasiwasi kuhusu usalama, lakini mfumo wa uthibitisho wa Nyumba Connect ulinipa amani ya akili. Nafahamu kuwa vyumba na Madalali wamehakikiwa."
               name="Catherine John"
               role="Mwanafunzi, MUHAS"
